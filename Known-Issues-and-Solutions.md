@@ -1,0 +1,3 @@
+### GameObjects are pink when loaded in
+Solution: Some of the assets need to be upgraded with the new render pipeline. 
+in unity: edit -> render pipeline -> upgrade all materials to...
