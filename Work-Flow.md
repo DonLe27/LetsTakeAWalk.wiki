@@ -1,8 +1,8 @@
 ### Installation
 Install Git, git-lfs, and Github Desktop:
-https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
-https://git-lfs.github.com/
-https://desktop.github.com/
+1. https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
+2. https://git-lfs.github.com/
+3. https://desktop.github.com/
 
 ### Ensure git-lfs is working properly
 git lfs ls-files
