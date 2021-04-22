@@ -8,8 +8,8 @@ Install Git, git-lfs, and Github Desktop:
 Open git bash or terminal if you are a Mac user
 ![image](https://user-images.githubusercontent.com/43871876/115777022-a9c3b100-a369-11eb-943d-70b5210f5517.png)
 Inside the git bash or terminal run these two commands. 
-git lfs install
-git lfs ls-files
+1. git lfs install
+2. git lfs ls-files
 
 There should be a stream of output that is similar to this:
 `
