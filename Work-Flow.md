@@ -5,10 +5,26 @@ Install Git, git-lfs, and Github Desktop:
 3. https://desktop.github.com/
 
 ### Ensure git-lfs is working properly
-git lfs ls-files
-**If it doesn't work, make sure git lfs is installed**
-
+Open git bash or terminal if you are a Mac user
+![image](https://user-images.githubusercontent.com/43871876/115777022-a9c3b100-a369-11eb-943d-70b5210f5517.png)
+Inside the git bash or terminal run these two commands. 
 git lfs install
+git lfs ls-files
+
+There should be a stream of output that is similar to this:
+`
+cbdae1409d * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 01.dae
+2791c3c1cb * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 02.dae
+e303c575a3 * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 03.dae
+20f1fe75ed * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 04.dae
+ec5b81f2ad * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 05.dae
+e38ee9bcc4 * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type0 06.dae
+a433c371a1 * Assets/BrokenVector/LowPolyTreePack/Models/Tree Type1 01.dae
+
+...
+`
+
+
 ### Normal Flow
 1. Pull from origin on branch **main**
 2. Create a new feature branch
