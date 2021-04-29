@@ -11,3 +11,27 @@ The Gameplay scene contains 9 prefabs (ex. Part02), each of which has a Transfor
 2. Change the copied material's shader to the ColorSpreader shader. 
 3. Drag and drop both the new material and the ColorSpread.cs script on to affected terrains.
 4. Change the center point and trigger distance in the ColorSpread.cs script. 
+
+## Multiplayer
+1. Load in the Gameplay scene in the hierarchy. It loads the scenes Part01 and Part04 for testing as well as has the Network Manager
+2. Create a Prefab with a NetworkIdentity and NetworkTransform. Reference Assets/_Project/Features/Canoe. Be sure to change its layer to Interactable.
+3. The PlayerInteract.cs script allows the player to interact with any Interactable object by facing it and clicking it
+3a. It sends a message with the player's gameobject calling the Interactable object's RespondToInteraction function. This function will be ran by the Server's player instance (on the Server the code has full authority to affect other game objects or use RpcRespond)
+`
+// PlayerInteract.cs
+    [Command]
+    private void CmdInteract(GameObject target)
+    {
+        target.SendMessage("RespondToInteraction", gameObject);
+    }
+`
+4. Be sure to extend the NetworkInteractable class if appropiate. The class implements the RespondToInteraction function
+5. Using [ClientRpc] allows the Server to send a message to all Clients.
+`
+// CanoeInteractable.cs
+    private void RpcRespond(GameObject player)
+    {
+        Vector3 velocity = gameObject.transform.position - player.transform.position;
+        GetComponent<Rigidbody>().AddForce(velocity.normalized, ForceMode.Impulse);
+    }
+` 
